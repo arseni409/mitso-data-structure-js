@@ -32,8 +32,8 @@ export default class BinarySearchTree {
     // remove line with error and write your code here
   }
 
-  has(/* data */) {
-    throw new NotImplementedError("Not implemented");
+  has(data) {
+    return this.find(data) !== null;
     // remove line with error and write your code here
   }
 
