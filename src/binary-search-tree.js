@@ -1,6 +1,6 @@
 import { NotImplementedError } from "../extensions/index.js";
 
-// import { Node } from '../extensions/list-tree.js';
+import { Node } from '../extensions/list-tree.js';
 
 /**
  * Implement simple binary search tree according to task description
@@ -12,8 +12,23 @@ export default class BinarySearchTree {
     // remove line with error and write your code here
   }
 
-  add(/* data */) {
-    throw new NotImplementedError("Not implemented");
+  add(data) {
+    if (!this.rootNode) {
+      this.rootNode = new Node(data);
+      return;
+    }
+
+    let node = this.rootNode;
+    while (node.data !== data) {
+      const side = data < node.data ? 'left' : 'right';
+
+      if (!node[side]) {
+        node[side] = new Node(data);
+        return;
+      }
+
+      node = node[side];
+    }
     // remove line with error and write your code here
   }
 
