@@ -37,8 +37,19 @@ export default class BinarySearchTree {
     // remove line with error and write your code here
   }
 
-  find(/* data */) {
-    throw new NotImplementedError("Not implemented");
+  find(data) {
+    let node = this.rootNode;
+    while (node) {
+      if (node.data === data) return node;
+
+      if (data < node.data) {
+        node = node.left;
+      } else {
+        node = node.right;
+      }
+    }
+
+    return null;
     // remove line with error and write your code here
   }
 
