@@ -20,7 +20,7 @@ export default class Stack {
   }
 
   pop() {
-    throw new NotImplementedError("Not implemented");
+    return this.items ? this.items.pop() : undefined;
     // remove line with error and write your code here
   }
 
