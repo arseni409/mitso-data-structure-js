@@ -13,8 +13,9 @@ import { NotImplementedError } from "../extensions/index.js";
  *
  */
 export default class Stack {
-  push(/* element */) {
-    throw new NotImplementedError("Not implemented");
+  push(element) {
+    if (!this.items) this.items = [];
+    this.items.push(element);
     // remove line with error and write your code here
   }
 
