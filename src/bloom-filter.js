@@ -18,8 +18,10 @@ export default class BloomFilter {
   /**
    * @param {string} item
    */
-  insert(/* item */) {
-    throw new NotImplementedError("Not implemented");
+  insert(item) {
+    for (const index of this.getHashValues(item)) {
+      this.store.setValue(index);
+    }
     // remove line with error and write your code here
   }
 
