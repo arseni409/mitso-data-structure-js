@@ -16,7 +16,7 @@ import { NotImplementedError } from '../extensions/index.js';
 export default class Queue {
 
   getUnderlyingList() {
-    throw new NotImplementedError('Not implemented');
+    return this.head ?? null;
     // remove line with error and write your code here
   }
 
