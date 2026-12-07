@@ -106,7 +106,14 @@ export default class BinarySearchTree {
   }
 
   max() {
-    throw new NotImplementedError("Not implemented");
+    let node = this.rootNode;
+    if (!node) return null;
+
+    while (node.right) {
+      node = node.right;
+    }
+    return node.data;
     // remove line with error and write your code here
   }
+
 };
