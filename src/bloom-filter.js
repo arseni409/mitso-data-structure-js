@@ -114,8 +114,8 @@ export default class BloomFilter {
    * @param {string} item
    * @return {number[]}
    */
-  getHashValues(/* item */) {
-    throw new NotImplementedError("Not implemented");
+  getHashValues(item) {
+    return [this.hash1(item), this.hash2(item), this.hash3(item)];
     // remove line with error and write your code here
   }
 }
