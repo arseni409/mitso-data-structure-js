@@ -84,8 +84,14 @@ export default class BloomFilter {
    * @param {string} item
    * @return {number}
    */
-  hash2(/* item */) {
-    throw new NotImplementedError("Not implemented");
+  hash2(item) {
+    const signed = new Int32Array(1);
+    let hash = 5381;
+    for (let i = 0; i < item.length; i += 1) {
+      signed[0] = hash * 32;
+      hash = signed[0] + hash + item.charCodeAt(i);
+    }
+    return Math.abs(hash % this.size);
     // remove line with error and write your code here
   }
 
