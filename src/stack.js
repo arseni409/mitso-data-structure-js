@@ -25,7 +25,7 @@ export default class Stack {
   }
 
   peek() {
-    throw new NotImplementedError("Not implemented");
+    return this.items ? this.items[this.items.length - 1] : undefined;
     // remove line with error and write your code here
   }
 }
