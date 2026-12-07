@@ -19,7 +19,24 @@ import { NotImplementedError } from '../extensions/index.js';
  * }
  */
 
-export default function removeKFromList(/* l, k */) {
-  throw new NotImplementedError('Not implemented');
+export default function removeKFromList(l, k) {
+  let head = l;
+  while (head) {
+    if (head.value !== k) break;
+    head = head.next;
+  }
+
+  if (!head) return head;
+
+  let node = head;
+  while (node.next) {
+    if (node.next.value === k) {
+      node.next = node.next.next;
+    } else {
+      node = node.next;
+    }
+  }
+
+  return head;
   // remove line with error and write your code here
 }
