@@ -4,9 +4,15 @@ export default class BloomFilter {
   /**
    * @param {number} size - the size of the storage.
    */
-  constructor() {
+  constructor(size = 100) {
     // Bloom filter size directly affects the likelihood of false positives.
     // The bigger the size the lower the likelihood of false positives.
+    if (!Number.isInteger(size) || size < 1) {
+      throw new RangeError('Size must be a positive integer');
+    }
+
+    this.size = size;
+    this.store = this.createStore(size);
   }
 
   /**
