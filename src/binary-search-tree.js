@@ -95,7 +95,13 @@ export default class BinarySearchTree {
   }
 
   min() {
-    throw new NotImplementedError("Not implemented");
+    let node = this.rootNode;
+    if (!node) return null;
+
+    while (node.left) {
+      node = node.left;
+    }
+    return node.data;
     // remove line with error and write your code here
   }
 
