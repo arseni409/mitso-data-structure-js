@@ -41,8 +41,25 @@ export default class BloomFilter {
    * @param {number} size
    * @return {Object}
    */
-  createStore(/* size */) {
-    throw new NotImplementedError("Not implemented");
+  createStore(size) {
+    const bytes = new Uint8Array(Math.ceil(size / 8));
+
+    function getValue(index) {
+      const byteIndex = Math.floor(index / 8);
+      const bitValue = 2 ** (index % 8);
+      return Math.floor(bytes[byteIndex] / bitValue) % 2 === 1;
+    }
+
+    return {
+      getValue,
+
+      setValue(index) {
+        if (!getValue(index)) {
+          const byteIndex = Math.floor(index / 8);
+          bytes[byteIndex] += 2 ** (index % 8);
+        }
+      },
+    };
     // remove line with error and write your code here
   }
 
