@@ -8,7 +8,7 @@ import { NotImplementedError } from "../extensions/index.js";
  */
 export default class BinarySearchTree {
   root() {
-    throw new NotImplementedError("Not implemented");
+    return this.rootNode ?? null;
     // remove line with error and write your code here
   }
 
