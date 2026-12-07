@@ -53,8 +53,44 @@ export default class BinarySearchTree {
     // remove line with error and write your code here
   }
 
-  remove(/* data */) {
-    throw new NotImplementedError("Not implemented");
+  remove(data) {
+    let parent = null;
+    let node = this.rootNode;
+
+    while (node) {
+      if (node.data === data) break;
+
+      parent = node;
+      node = data < node.data ? node.left : node.right;
+    }
+    if (!node) return;
+
+    let child;
+    if (!node.left) {
+      child = node.right;
+    } else if (!node.right) {
+      child = node.left;
+    } else {
+      let nextParent = node;
+      let next = node.right;
+      while (next.left) {
+        nextParent = next;
+        next = next.left;
+      }
+
+      node.data = next.data;
+      parent = nextParent;
+      node = next;
+      child = next.right;
+    }
+
+    if (!parent) {
+      this.rootNode = child;
+    } else if (parent.left === node) {
+      parent.left = child;
+    } else {
+      parent.right = child;
+    }
     // remove line with error and write your code here
   }
 
