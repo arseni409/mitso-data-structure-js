@@ -29,8 +29,8 @@ export default class BloomFilter {
    * @param {string} item
    * @return {boolean}
    */
-  mayContain(/* item */) {
-    throw new NotImplementedError("Not implemented");
+  mayContain(item) {
+    return this.getHashValues(item).every((index) => this.store.getValue(index));
     // remove line with error and write your code here
   }
 
